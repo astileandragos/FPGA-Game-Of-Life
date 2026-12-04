@@ -48,6 +48,10 @@ flowchart LR
     VSYNC -- "hsync, vsync" --> VGA
 ```
 
+### RTL Schematic
+Elaborated design from Vivado. On the left are the switch synchronizers, the `seed_changed` edge detector and the `load` OR gate. The six submodules sit on the right:
+![RTL Schematic](rtl_schematic.png)
+
 | Module | Description |
 |---|---|
 | `top_life.v` | Top level. Connects all modules and synchronizes the switch inputs. |

@@ -3,7 +3,11 @@
 A hardware implementation of Conway's Game of Life on the Digilent Nexys 4 FPGA board, displayed on a VGA monitor. A 16×16 board of cells evolves at 4 generations per second. You can choose from 16 built-in starting patterns and 4 display colours using the on-board switches.
 
 ## Hardware Demo
-<!-- TODO: add a GIF of the game running on the monitor, e.g. ![Game of Life Demo](demo_game_of_life.gif) -->
+*Live demonstration of the Game of Life running on the Nexys 4 board, with the output shown on a VGA monitor:*  
+![Game of Life Demo](demo_game_of_life.gif)
+
+*Hardware setup: Nexys 4 connected to a VGA monitor, with the cells shown in blue (`color_sel = 10`):*  
+<img src="setup_photo.jpg" alt="Hardware Setup" width="450">
 
 ## Tech Stack
 - **Language:** Verilog

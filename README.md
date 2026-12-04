@@ -29,7 +29,7 @@ A hardware implementation of Conway's Game of Life on the Digilent Nexys 4 FPGA 
 | `sel[3:0]` | SW0–SW3 | Select the seed pattern (0–15). Changing it restarts the game with the new pattern. |
 | `color_sel[1:0]` | SW4–SW5 | Cell colour: `00` red, `01` green, `10` blue, `11` white |
 | `load_sw` | SW6 | ON: hold the board on the selected seed. OFF: run the simulation. |
-| `rst` | Button (E16) | Reset the VGA timing and reload the seed |
+| `rst` | BTNC (center button) | Reset the VGA timing and reload the seed |
 
 ## Hardware Architecture
 

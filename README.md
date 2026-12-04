@@ -85,9 +85,39 @@ Behaviour on the 16×16 wrap-around board:
 | 14 | Diehard | Methuselah | Disappears completely after 130 generations |
 | 15 | Acorn | Methuselah | Chaotic, dies out after 85 generations on this board |
 
+## Simulation & Verification
+The design was functionally verified in the Vivado Simulator with two self-checking testbenches. Each one prints `PASS`/`FAIL` for every check and a final summary.
+
+**1. Game of Life engine (`tb_life.v`)**
+Drives `life` and `seed_rom` directly. The 4 Hz enable is replaced by single-cycle `ce` pulses, so each generation takes one clock instead of 250 ms.
+- Reset loads the selected seed, and the board holds steady while `ce = 0`.
+- The blinker alternates horizontal/vertical with period 2.
+- `load` has priority over `ce`.
+- The glider moves one cell diagonally every 4 generations, wraps around the torus, and returns to its start after 64 generations.
+- Diehard is still alive at generation 129 and empty at generation 130.
+- Every oscillator seed (6–12) is still alive after 100 generations.
+
+<!-- TODO: add waveform screenshot, e.g. ![Life Waveform](life_tb.png) -->
+
+**2. VGA timing (`tb_vga_sync.v`)**
+Runs `clk_enable4M` and `vga_sync` for two full frames and measures the real sync waveforms:
+
+| Check | Expected | Result |
+|---|---|---|
+| Pixel tick period | 40 ns (25 MHz) | ✅ |
+| `hsync` period / low width | 32 µs / 3.84 µs | ✅ |
+| `vsync` period / low width | 16.8 ms / 64 µs | ✅ |
+| Frame rate | 59.52 Hz | ✅ |
+| Visible pixels per frame | 640 × 480 = 307,200 | ✅ |
+| Counter wrap | h = 799, v = 524 | ✅ |
+
+<!-- TODO: add waveform screenshot, e.g. ![VGA Waveform](vga_sync_tb.png) -->
+
+To run a testbench in Vivado, add it under **Simulation Sources**, right-click it and choose **Set as Top**, then click **Run Simulation → Run Behavioral Simulation** and **Run All**. The results appear in the Tcl Console.
+
 ## How to Run
 1. Open a new RTL project in Xilinx Vivado.
-2. Import all the `.v` source files and the `top_life.xdc` constraint file.
+2. Import all the `.v` design files and the `top_life.xdc` constraint file. Add the `tb_*.v` files as simulation sources.
 3. Set `top_life` as the Top Module.
 4. Run Synthesis, Implementation, and Generate Bitstream.
 5. Connect a VGA monitor to the Nexys 4 and program the FPGA board.
@@ -96,3 +126,4 @@ Behaviour on the 16×16 wrap-around board:
 ## AI Usage
 Artificial Intelligence tools were utilized during this project:
 - **Documentation:** Helped structure this README, generate the seed pattern gallery, and verify the behaviour of each seed pattern in a software model.
+- **Testbench Generation:** Assisted in writing the self-checking testbenches for the Game of Life engine and the VGA timing.

@@ -120,7 +120,8 @@ Runs `clk_enable4M` and `vga_sync` for two full frames and measures the real syn
 | Visible pixels per frame | 640 × 480 = 307,200 | ✅ |
 | Counter wrap | h = 799, v = 524 | ✅ |
 
-<!-- TODO: add waveform screenshot, e.g. ![VGA Waveform](vga_sync_tb.png) -->
+*Waveform of the first two lines. `h_count` (shown as analog) ramps from 0 to 799 once per 32 µs line, and `video_on` drops after the 640 visible pixels. The marker and cursor measure the `hsync` pulse from 26.275 µs to 30.115 µs: 3.84 µs, i.e. 96 pixels × 40 ns. `v_count` steps to the next line when `h_count` wraps:*
+![VGA Waveform](vga_sync_tb.png)
 
 To run a testbench in Vivado, add it under **Simulation Sources**, right-click it and choose **Set as Top**, then click **Run Simulation → Run Behavioral Simulation** and **Run All**. The results appear in the Tcl Console.
 

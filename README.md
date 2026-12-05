@@ -105,7 +105,8 @@ Drives `life` and `seed_rom` directly. The 4 Hz enable is replaced by single-cyc
 - Diehard is still alive at generation 129 and empty at generation 130.
 - Every oscillator seed (6–12) is still alive after 100 generations.
 
-<!-- TODO: add waveform screenshot, e.g. ![Life Waveform](life_tb.png) -->
+*Waveform of the glider walking across the board. The testbench shows the 256-bit board as 16 row signals in binary, so each `1` is a live cell. Every `ce` pulse advances one generation, and the glider in rows 2–5 moves one cell down and to the right every 4 generations:*
+![Life Waveform](life_tb.png)
 
 **2. VGA timing (`tb_vga_sync.v`)**
 Runs `clk_enable4M` and `vga_sync` for two full frames and measures the real sync waveforms:

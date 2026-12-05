@@ -20,6 +20,32 @@ module tb_life;
     seed_rom u_rom (.sel(sel), .grid_out(seed));
     life     dut   (.clk(clk), .rst(rst), .ce(ce), .load(load), .data(seed), .q(q));
 
+    // ---- Board view for the waveform window ----
+    // One 16-bit signal per row, bit-reversed so that column 0 is on the
+    // left, like on the monitor. Shown in binary, the 16 rows stacked on
+    // top of each other draw the board: every 1 is a live cell.
+    function [15:0] row_view(input [15:0] r);
+        integer k;
+        for (k = 0; k < 16; k = k + 1) row_view[15 - k] = r[k];
+    endfunction
+
+    wire [15:0] row00 = row_view(q[  0 +: 16]);
+    wire [15:0] row01 = row_view(q[ 16 +: 16]);
+    wire [15:0] row02 = row_view(q[ 32 +: 16]);
+    wire [15:0] row03 = row_view(q[ 48 +: 16]);
+    wire [15:0] row04 = row_view(q[ 64 +: 16]);
+    wire [15:0] row05 = row_view(q[ 80 +: 16]);
+    wire [15:0] row06 = row_view(q[ 96 +: 16]);
+    wire [15:0] row07 = row_view(q[112 +: 16]);
+    wire [15:0] row08 = row_view(q[128 +: 16]);
+    wire [15:0] row09 = row_view(q[144 +: 16]);
+    wire [15:0] row10 = row_view(q[160 +: 16]);
+    wire [15:0] row11 = row_view(q[176 +: 16]);
+    wire [15:0] row12 = row_view(q[192 +: 16]);
+    wire [15:0] row13 = row_view(q[208 +: 16]);
+    wire [15:0] row14 = row_view(q[224 +: 16]);
+    wire [15:0] row15 = row_view(q[240 +: 16]);
+
     // Bit index of cell (row, col)
     function integer idx(input integer r, input integer c);
         idx = r * 16 + c;
